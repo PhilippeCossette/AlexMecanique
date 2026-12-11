@@ -87,6 +87,14 @@ src/
 
 Les animations respectent `prefers-reduced-motion` pour les étincelles.
 
+## Déploiement sur Vercel
+
+Le plugin `nitro()` (dans `vite.config.ts`) compile le serveur en Vercel Functions ; Vercel détecte le projet tout seul.
+
+1. Sur vercel.com : **Add New → Project**, importer ce repo. Garder les réglages détectés (build : `npm run build`).
+2. **Settings → Environment Variables** : ajouter `RESEND_API_KEY`, `BOOKING_TO_EMAIL`, `BOOKING_FROM_EMAIL` (voir `.env.example`), puis redéployer.
+3. Brancher le domaine dans **Settings → Domains**, et mettre la même adresse dans `url` de `src/data/site.ts`.
+
 ## Mise en ligne (checklist)
 
 1. **Adresse du site** : dans `src/data/site.ts`, remplir `url` (ex. `"https://alexmecanique.ca"`, sans `/` à la fin).

@@ -1,0 +1,109 @@
+@import 'tailwindcss';
+
+/*
+ * Thème Alex Mécanique — change les couleurs ici et tout le site suit.
+ * Utilisation dans Tailwind : bg-ink, bg-ink-2, text-brand, border-line, font-display...
+ */
+@theme {
+  --color-ink: #0e0e0f;
+  --color-ink-2: #161618;
+  --color-ink-3: #1f1f22;
+  --color-line: #2a2a2e;
+  --color-muted: #b5b5b5;
+  --color-brand: #e10600;
+  --color-brand-dark: #b30500;
+  --color-spark: #ffb547;
+
+  --font-display: 'Oswald', ui-sans-serif, system-ui, sans-serif;
+  --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
+
+  --radius-card: 0.5rem;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 4rem;
+  }
+  html,
+  body {
+    /* Empêche le défilement horizontal causé par les animations qui glissent des côtés */
+    overflow-x: clip;
+  }
+  body {
+    @apply bg-ink font-sans text-white antialiased;
+  }
+  h1,
+  h2,
+  h3 {
+    @apply title;
+  }
+  ::selection {
+    @apply bg-brand text-white;
+  }
+  /* Contour de focus clavier bien visible partout (blanc : visible sur le rouge et le noir) */
+  :focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 3px;
+  }
+}
+
+/*
+ * Style des titres (Oswald, majuscules, lettres espacées).
+ * Appliqué automatiquement aux h1, h2, h3. Pour un autre élément : class="title".
+ * Pour changer l'espacement de tous les titres, modifier letter-spacing ici.
+ */
+@utility title {
+  font-family: var(--font-display);
+  text-transform: uppercase;
+  letter-spacing: calc(0.025em + 2px);
+}
+
+@layer utilities {
+  /* Fond texturé discret, style atelier */
+  .bg-grid {
+    background-image:
+      linear-gradient(to right, rgb(255 255 255 / 0.035) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(255 255 255 / 0.035) 1px, transparent 1px);
+    background-size: 48px 48px;
+  }
+  /* Ailettes de radiateur pour les placeholders d'images */
+  .bg-radiator {
+    background-image: repeating-linear-gradient(
+      90deg,
+      rgb(255 255 255 / 0.07) 0 2px,
+      transparent 2px 7px
+    );
+  }
+}
+
+/* Défilement automatique infini (carrousel d'avis). Le contenu est dupliqué 2 fois. */
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+.marquee-track {
+  animation: marquee var(--marquee-duration, 40s) linear infinite;
+}
+.marquee-track[data-reverse] {
+  animation-direction: reverse;
+}
+.marquee:hover .marquee-track,
+.marquee:focus-within .marquee-track,
+[data-paused] .marquee-track {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track {
+    animation: none;
+  }
+
+  html {
+    scroll-behavior: auto;
+  }
+}
